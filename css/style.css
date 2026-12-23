@@ -1,0 +1,75 @@
+@font-face { font-family: "Redband"; src: url("../assets/fonts/Redband-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Good Times"; src: url("../assets/fonts/GoodTimesRg-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Good Times"; src: url("../assets/fonts/GoodTimesRg-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+:root { --nuit: #0E0118; --prune: #31023E; --fuchsia: #ED01B6; --papier: #FFD7F7; --encre: #3E0A38; --texte: #F3E6F7; --doux: #C9A6D6; --bord: clamp(14px, 2.2vw, 30px); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; background: var(--nuit); color: var(--texte); font: 400 14px/1.55 "Good Times", sans-serif; }
+body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#scene.prenable { cursor: grab; } #scene.pris { cursor: grabbing; } #scene.cliquable { cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--fuchsia); outline-offset: 3px; }
+.saut { position: fixed; left: 12px; top: -80px; z-index: 30; background: var(--papier); color: var(--encre); padding: 12px 16px; } .saut:focus { top: 12px; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#entete { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 20px; padding: calc(16px + env(safe-area-inset-top)) var(--bord) 0; pointer-events: none; }
+#entete > * { pointer-events: auto; }
+.marque { display: block; margin-right: auto; } .marque img { display: block; width: 118px; height: 44px; object-fit: contain; object-position: left; }
+#parcours { display: flex; background: var(--nuit); }
+#parcours button { min-height: 44px; padding: 0 16px; font-size: 13px; color: var(--doux); transition: color .15s; border-bottom: 2px solid transparent; }
+#parcours button:hover { color: var(--texte); } #parcours button[aria-current] { color: var(--texte); border-color: var(--fuchsia); }
+#versTicket { min-height: 44px; padding: 0 16px; background: var(--papier); color: var(--encre); font-size: 13px; font-weight: 700; clip-path: polygon(0 0, 100% 0, 100% 34%, calc(100% - 6px) 50%, 100% 66%, 100% 100%, 0 100%, 0 66%, 6px 50%, 0 34%); }
+#versTicket span { display: inline-block; min-width: 1.5em; text-align: right; }
+
+/* le panneau est un ticket de vestiaire : papier rose, bord perfore, encre prune */
+#panneau { position: fixed; z-index: 4; left: var(--bord); bottom: calc(52px + env(safe-area-inset-bottom)); width: min(370px, calc(100vw - 2 * var(--bord))); outline: 0; }
+.ticket { background: var(--papier); color: var(--encre); padding: 20px 20px 22px; -webkit-mask: radial-gradient(circle 5px at 50% 0, #0000 97%, #000) 0 0 / 16px 100%; mask: radial-gradient(circle 5px at 50% 0, #0000 97%, #000) 0 0 / 16px 100%; animation: poser .22s ease-out; }
+@keyframes poser { from { transform: translateY(14px); opacity: 0; } }
+.ticket > * + * { margin-top: 12px; }
+h1, h2 { font: 400 34px/1.2 "Redband", "Good Times", sans-serif; text-transform: uppercase; }
+.ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .prix { font-weight: 700; font-size: 17px; white-space: nowrap; }
+.ticket p { font-size: 13px; } .ticket .petit { font-size: 11.5px; }
+.ticket button { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--encre); font-size: 12.5px; line-height: 1.25; transition: background-color .15s, color .15s; }
+.ticket button:hover { background: #f6b9ea; } .ticket button:active { background: #eda2de; }
+.ticket button.plein { width: 100%; min-height: 50px; background: var(--encre); color: var(--papier); font-weight: 700; font-size: 14px; } .ticket button.plein:hover { background: #6a125f; }
+.ticket button:disabled { opacity: .45; cursor: default; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+fieldset { border: 0; padding: 0; min-width: 0; } legend { font-size: 12px; padding: 0 0 6px; }
+.tailles div { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.tailles label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1.5px solid var(--encre); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background-color .15s; }
+.tailles label:hover { background: #f6b9ea; } .tailles input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tailles label:has(:checked) { background: var(--encre); color: var(--papier); } .tailles label:has(:focus-visible) { outline: 3px solid var(--fuchsia); outline-offset: 2px; }
+.vignettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ticket .vignettes button { padding: 0; border: 0; min-height: 0; aspect-ratio: 4 / 5; } .vignettes img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#lignes { list-style: none; padding: 0; max-height: 34vh; overflow: auto; } #lignes li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1.5px dashed var(--encre); font-size: 13px; }
+.quant { display: flex; align-items: center; gap: 4px; } .ticket .quant button { width: 44px; padding: 0; font-size: 17px; } .quant output { min-width: 1.8em; text-align: center; font-weight: 700; }
+.total { display: flex; justify-content: space-between; margin: 12px 0; font-size: 16px !important; }
+
+#pied { position: fixed; z-index: 3; inset: auto 0 0; display: flex; gap: 18px; align-items: center; padding: 0 var(--bord) calc(8px + env(safe-area-inset-bottom)); font-size: 11.5px; color: var(--doux); pointer-events: none; }
+#pied a { color: inherit; pointer-events: auto; padding: 10px 0; text-underline-offset: 3px; } #pied a:hover { color: var(--texte); }
+
+#photo { margin: auto; padding: 0; border: 0; background: var(--nuit); color: var(--texte); max-width: 94vw; max-height: 94dvh; } #photo::backdrop { background: #07010ce6; }
+#photo img { display: block; width: auto; height: auto; max-width: 94vw; max-height: calc(94dvh - 56px); } .barre { display: flex; justify-content: space-between; } .barre button { min-height: 52px; padding: 0 18px; font-size: 13px; } .barre button:hover { background: var(--prune); }
+
+#chargement { position: fixed; inset: 0; z-index: 20; background: var(--nuit); transition: opacity .3s linear; } #chargement.parti { opacity: 0; pointer-events: none; }
+#film { width: 100%; height: 100%; object-fit: cover; display: block; }
+#chargement .bas { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--bord) calc(18px + env(safe-area-inset-bottom)); font-size: 13px; }
+#passer { min-height: 44px; padding: 0 16px; background: var(--nuit); } #passer:hover { background: var(--prune); } #pct { display: inline-block; min-width: 2.2em; text-align: right; }
+body.entre #entete, body.entre #panneau, body.entre #pied { visibility: hidden; }
+
+body.plat #scene { display: none; } body.plat { background: var(--nuit) url("../assets/img/fin-paysage.jpg") center / cover; }
+.sansjs { position: fixed; inset: auto 0 0; z-index: 40; padding: 24px; background: var(--papier); color: var(--encre); } .sansjs a { color: inherit; }
+
+.page { overflow: auto; } .page main { max-width: 68ch; padding: 40px var(--bord) 80px; margin: 0 auto 0 clamp(0px, 8vw, 140px); } .page h1 { font-size: clamp(32px, 6vw, 54px); margin: 28px 0 20px; } .page h2 { font: 700 17px/1.4 "Good Times", sans-serif; text-transform: none; margin: 30px 0 8px; } .page p, .page li { margin-bottom: 10px; } .page a { color: var(--papier); } .page ul { padding-left: 20px; }
+
+@media (max-width: 760px) {
+  #entete { gap: 8px; flex-wrap: wrap; padding-top: calc(10px + env(safe-area-inset-top)); } .marque img { width: 92px; height: 36px; }
+  #parcours { order: 3; width: 100%; } #parcours button { flex: 1; padding: 0 6px; font-size: 12px; }
+  #panneau { left: 0; bottom: 0; width: 100%; } .ticket { padding: 18px 16px calc(46px + env(safe-area-inset-bottom)); } .ticket > * + * { margin-top: 9px; }
+  h1, h2 { font-size: 27px; } [data-pour="tee"] > p { display: none; } .vignettes { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  #pied { z-index: 5; color: var(--encre); gap: 18px; font-size: 10.5px; padding: 0 16px env(safe-area-inset-bottom); } #pied span { display: none; } #pied a { padding: 12px 0; white-space: nowrap; } #pied a:hover { color: var(--encre); } #lignes { max-height: 26vh; }
+}
+@media (max-height: 620px) and (min-width: 761px) { .ticket { padding: 14px 16px; } .ticket > * + * { margin-top: 7px; } h1, h2 { font-size: 25px; } [data-pour="tee"] > p { display: none; } #panneau { bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { .ticket { animation: none; } #chargement { transition: none; } }
+#fini button, #vide button { margin-top: 12px; } #rempli .petit { margin-top: 10px; }

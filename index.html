@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boutique Versatyl, le vestiaire (version de test)</title>
+<meta name="description" content="Entre dans la boutique Versatyl : le t-shirt Soirée 2026 en noir, violet et blanc, sur le portant du vestiaire.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0118">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boutique Versatyl, le vestiaire">
+<meta property="og:description" content="Le t-shirt Soirée 2026 en noir, violet et blanc, sur le portant du vestiaire.">
+<meta property="og:image" content="https://fbastide67.github.io/versatyl-boutique-test/assets/img/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Redband-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/GoodTimesRg-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-vue="entree">
+<a class="saut" href="#panneau">Aller aux articles</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header id="entete">
+  <a class="marque" href="https://versatyl.fr/" aria-label="Versatyl, retour au site"><img src="assets/img/logo-versatyl.svg" alt="" width="118" height="44"></a>
+  <nav id="parcours" aria-label="Dans la boutique">
+    <button type="button" data-aller="tee">Portant</button>
+    <button type="button" data-aller="miroir">Miroir</button>
+    <button type="button" data-aller="photos">Photos</button>
+  </nav>
+  <button type="button" id="versTicket" data-aller="comptoir">Ticket <span id="nombre">0</span></button>
+</header>
+
+<main id="panneau" tabindex="-1">
+  <section class="ticket" data-pour="entree" aria-labelledby="t-entree">
+    <h1 id="t-entree">Le vestiaire</h1>
+    <p>Un t-shirt, trois couleurs, accrochés au portant. Approche-toi pour les prendre en main.</p>
+    <button type="button" class="plein" data-aller="tee">Voir le portant</button>
+  </section>
+
+  <section class="ticket" data-pour="tee" aria-labelledby="t-tee" hidden>
+    <div class="ligne"><h2 id="t-tee">Noir</h2><p class="prix" data-prix></p></div>
+    <p>T-shirt Soirée 2026. Petit logo devant, la créature dans le dos.</p>
+    <div class="deux">
+      <button type="button" id="avant"></button>
+      <button type="button" id="apres"></button>
+    </div>
+    <fieldset class="tailles"><legend>Taille</legend><div data-tailles="tee"></div></fieldset>
+    <button type="button" class="plein" data-prendre>Prendre ce t-shirt</button>
+    <div class="deux">
+      <button type="button" id="retourner">Voir le dos</button>
+      <button type="button" data-aller="miroir">Aller au miroir</button>
+    </div>
+  </section>
+
+  <section class="ticket" data-pour="miroir" aria-labelledby="t-miroir" hidden>
+    <div class="ligne"><h2 id="t-miroir">Miroir</h2><p class="prix" data-modele></p></div>
+    <p id="mesures" aria-live="polite"></p>
+    <fieldset class="tailles"><legend>Taille</legend><div data-tailles="miroir"></div></fieldset>
+    <p class="petit">Mesures à plat. Entre deux tailles, prends la plus grande.</p>
+    <button type="button" class="plein" data-prendre>Prendre ce t-shirt</button>
+    <div class="deux">
+      <button type="button" data-aller="tee">Retour au portant</button>
+      <button type="button" data-aller="photos">Le voir porté</button>
+    </div>
+  </section>
+
+  <section class="ticket" data-pour="photos" aria-labelledby="t-photos" hidden>
+    <h2 id="t-photos">Sur le vif</h2>
+    <p>Le t-shirt noir, photographié en studio et pendant les soirées. Touche une photo pour l’agrandir.</p>
+    <div class="vignettes" id="vignettes"></div>
+    <button type="button" data-aller="tee">Retour au portant</button>
+  </section>
+
+  <section class="ticket" data-pour="comptoir" aria-labelledby="t-comptoir" hidden>
+    <h2 id="t-comptoir">Ton ticket</h2>
+    <div id="vide"><p>Il est vide pour l’instant. Les t-shirts sont sur le portant.</p><button type="button" class="plein" data-aller="tee">Voir le portant</button></div>
+    <div id="rempli" hidden>
+      <ul id="lignes"></ul>
+      <p class="total">Total <strong id="total"></strong></p>
+      <button type="button" class="plein" id="valider">Imprimer mon ticket</button>
+      <p class="petit">Version de test : aucun paiement, aucune commande, rien n’est envoyé.</p>
+    </div>
+    <div id="fini" hidden>
+      <p>Ticket <strong id="numero"></strong> imprimé. Dans la vraie boutique, c’est lui que tu présenteras au retrait.</p>
+      <button type="button" id="recommencer">Refaire un ticket</button>
+    </div>
+  </section>
+</main>
+
+<p id="annonce" class="invisible" role="status" aria-live="polite"></p>
+
+<footer id="pied"><span>Version de test</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="credits.html">Crédits</a></footer>
+
+<dialog id="photo" aria-label="Photo agrandie"><img id="photoImg" alt="" width="1000" height="1250"><div class="barre"><button type="button" id="photoAvant">Précédente</button><button type="button" id="photoFermer">Fermer</button><button type="button" id="photoApres">Suivante</button></div></dialog>
+
+<div id="chargement">
+  <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="bas"><p id="etat" role="status">Ouverture du vestiaire <span id="pct">0</span> %</p><button type="button" id="passer">Passer l’entrée</button></div>
+</div>
+<noscript><p class="sansjs">La boutique a besoin de JavaScript pour s’afficher. Pour toute question : <a href="mailto:versatyl.marseille@gmail.com">versatyl.marseille@gmail.com</a></p></noscript>
+<script type="module" src="js/boutique.js"></script>
+</body>
+</html>
